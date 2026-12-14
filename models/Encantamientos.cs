@@ -68,9 +68,10 @@ namespace models
         IItem itemEncatado2 = new LuckyIII(itemEncantado);
         }
         public interface IItem
-
         {
-            public void UsarEncatamiento();
+            public string ModificarStats();
+            public void Encantar();
+            public void Encantamietos();
         }
 }
 
