@@ -16,7 +16,7 @@ public enum TipoItem
 public class Item
 {
     public int Id { get; }
-    public string Nombre { get; }
+    public string Nombre { get; set; }
     public TipoItem Tipo { get; }
     public int MaxStackSize { get; }
 
