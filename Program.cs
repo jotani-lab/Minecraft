@@ -2,38 +2,24 @@ using System;
 using models;
 using MinecraftItem = models.Item;
 
-public abstract class Item
-{
-    public string Nombre { get; set; }
-    public int MaxStack { get; set; }
-    
-    // Si MaxStack es mayor a 1 automáticamente sabemos que es stackeable
-    public bool EsStackeable => MaxStack > 1;
-
-    protected Item(int id, string nombre, int maxStack)
-    {
-        Nombre = nombre;
-        MaxStack = maxStack;
-    }
-
-    // Método base que cada tipo de ítem puede personalizar al usarse
-    public virtual void Usar()
-    {
-        Console.WriteLine($"Usando {Nombre}.");
-    }
-}
-
 public class Program
 {
     public static void Main()
     {
         var catalogo = new List<MinecraftItem>
         {
-            new(1, "Pico de diamante", TipoItem.Herramienta, 1),
-            new(2, "Espada de hierro", TipoItem.Arma, 1),
+            new Minecraft.models.ItemEncantable(
+                1, "Pico de diamante", TipoItem.Herramienta, 1,
+                "Durabilidad: 100; Daño: 5", "Ninguno"),
+            new Minecraft.models.ItemEncantable(
+                2, "Espada de hierro", TipoItem.Arma, 1,
+                "Durabilidad: 100; Daño: 6", "Ninguno"),
             new(3, "Bloque de tierra", TipoItem.Bloque, 64),
             new(4, "Manzana", TipoItem.Consumible, 64),
-            new(5, "Ender Pearl", TipoItem.Recurso, 16)
+            new(5, "Ender Pearl", TipoItem.Recurso, 16),
+            new Minecraft.models.ItemEncantable(
+                6, "Casco de hierro", TipoItem.Armadura, 1,
+                "Defensa: 2; Durabilidad: 165", "Ninguno")
         };
 
         var inventario = new List<RanuraInventario>
@@ -50,7 +36,8 @@ public class Program
             Console.WriteLine("1. Ver inventario");
             Console.WriteLine("2. Consultar catálogo de ítems");
             Console.WriteLine("3. Agregar un ítem al inventario");
-            Console.WriteLine("4. Salir");
+            Console.WriteLine("4. Encantar un ítem del inventario");
+            Console.WriteLine("5. Salir");
             Console.Write("Seleccione una opción: ");
 
             switch (Console.ReadLine())
@@ -65,6 +52,9 @@ public class Program
                     AgregarItem(catalogo, inventario);
                     break;
                 case "4":
+                    EncantarItem(inventario);
+                    break;
+                case "5":
                     return;
                 default:
                     Console.WriteLine("Opción no válida.");
@@ -145,5 +135,53 @@ public class Program
         }
 
         Console.WriteLine($"Se agregó {item.Nombre} x{cantidadOriginal}.");
+    }
+
+    static void EncantarItem(List<RanuraInventario> inventario)
+    {
+        var ranurasEncantables = inventario
+            .Where(ranura => ranura.Item is Interfaz.IItem)
+            .ToList();
+
+        if (ranurasEncantables.Count == 0)
+        {
+            Console.WriteLine("No hay ítems encantables en el inventario.");
+            return;
+        }
+
+        Console.WriteLine("\n--- Ítems encantables ---");
+        for (int i = 0; i < ranurasEncantables.Count; i++)
+            Console.WriteLine($"{i + 1}. {ranurasEncantables[i].Item.Nombre}");
+
+        Console.Write("Elegí un ítem: ");
+        if (!int.TryParse(Console.ReadLine(), out int seleccion) ||
+            seleccion < 1 || seleccion > ranurasEncantables.Count)
+        {
+            Console.WriteLine("Selección no válida.");
+            return;
+        }
+
+        var ranura = ranurasEncantables[seleccion - 1];
+        var item = (Interfaz.IItem)ranura.Item;
+
+        Console.WriteLine("1. Irrompible III");
+        Console.WriteLine("2. Lucky III");
+        Console.Write("Elegí un encantamiento: ");
+
+        MinecraftItem? itemEncantado = Console.ReadLine() switch
+        {
+            "1" => new models.IrrompibleIII(item),
+            "2" => new models.LuckyIII(item),
+            _ => null
+        };
+
+        if (itemEncantado is null)
+        {
+            Console.WriteLine("Encantamiento no válido.");
+            return;
+        }
+
+        ranura.ReemplazarItem(itemEncantado);
+        Console.WriteLine($"Se aplicó el encantamiento a {itemEncantado.Nombre}.");
     }
 }

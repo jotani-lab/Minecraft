@@ -1,9 +1,10 @@
 using Interfaz;
-using models;
+using BaseItem = global::models.Item;
+using TipoItem = global::models.TipoItem;
 
 namespace Minecraft.models
 {
-    public class ItemEncantable : Item, IItem
+    public class ItemEncantable : BaseItem, IItem
     {
         public string Stats {get; set;}
         public string Encantamientos {get; set;}
@@ -23,9 +24,9 @@ namespace Minecraft.models
             Console.WriteLine($"Stats de {Nombre}: {Stats}");
         }
 
-        public string ModificarStats() => $"Stats modificados para {Nombre}";
+        public string ModificarStats() => Stats;
 
-        public void Encantar() => Console.WriteLine($"{Nombre} ha sido encantado.");
+        public void Encantar() => Console.WriteLine($"{Nombre} encantado.");
 
         public void MostrarEncantamientos() =>
             Console.WriteLine($"Encantamientos de {Nombre}: {Encantamientos}");

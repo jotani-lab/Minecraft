@@ -1,5 +1,4 @@
-using System.Data.Common;
-using System.Dynamic;
+using Interfaz;
 
 namespace models;
 
@@ -15,8 +14,14 @@ public enum TipoItem
 
 public class Item
 {
+    private string _nombre;
+
     public int Id { get; }
-    public string Nombre { get; set; }
+    public virtual string Nombre
+    {
+        get => _nombre;
+        set => _nombre = value;
+    }
     public TipoItem Tipo { get; }
     public int MaxStackSize { get; }
 
@@ -31,7 +36,7 @@ public class Item
             throw new ArgumentOutOfRangeException(nameof(maxStackSize), "El stack máximo debe ser al menos 1.");
 
         Id = id;
-        Nombre = nombre.Trim();
+        _nombre = nombre.Trim();
         Tipo = tipo;
         MaxStackSize = maxStackSize;
     }
@@ -46,12 +51,18 @@ public class Item
         Console.WriteLine($"   Tipo: {Tipo}");
         Console.WriteLine($"   Stack máximo: {MaxStackSize}");
         Console.WriteLine($"   ¿Se stackea?: {estado}");
+
+        if (this is IItem itemEncantable)
+        {
+            Console.WriteLine($"   Stats: {itemEncantable.Stats}");
+            Console.WriteLine($"   Encantamientos: {itemEncantable.Encantamientos}");
+        }
     }
 }
 
 public class RanuraInventario
 {
-    public Item Item { get; }
+    public Item Item { get; private set; }
     public int Cantidad { get; private set; }
 
     public RanuraInventario(Item item, int cantidad)
@@ -64,6 +75,11 @@ public class RanuraInventario
 
         Item = item;
         Cantidad = cantidad;
+    }
+
+    public void ReemplazarItem(Item item)
+    {
+        Item = item;
     }
 
     public int Agregar(int cantidad)
@@ -81,5 +97,11 @@ public class RanuraInventario
     public void Mostrar()
     {
         Console.WriteLine($"- {Item.Nombre} x{Cantidad} ({Item.Tipo})");
+
+        if (Item is IItem itemEncantable)
+        {
+            Console.WriteLine($"  Stats: {itemEncantable.Stats}");
+            Console.WriteLine($"  Encantamientos: {itemEncantable.Encantamientos}");
+        }
     }
 }
