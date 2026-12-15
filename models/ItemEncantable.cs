@@ -24,15 +24,17 @@ namespace Minecraft.models
             throw new NotImplementedException();
         }
 
-        public List<string> VerEncantamientos()
+        public void VerEncantamientos()
         {
-            if(VerEncantamientos().Count == 0)
+            if(.Count == 0)
                 Console.WriteLine("Sin encantamientos");
-            foreach(var encantamiento in VerEncantamientos())
+            else
             {
-                Console.WriteLine(encantamiento);
+                foreach()
+                {
+                    Console.WriteLine();
+                }
             }
-            
         }
     }
 }
