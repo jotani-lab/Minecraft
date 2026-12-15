@@ -63,16 +63,11 @@ namespace models
         {
             base.StatAgregado(Stat);
         }
-        item = new Item();
-        IItem itemEncatado = new IrrompibleIII(item);
-        IItem itemEncatado2 = new LuckyIII(itemEncantado);
+        // item = new Item();
+        // IItem itemEncatado = new IrrompibleIII(item);
+        // IItem itemEncatado2 = new LuckyIII(itemEncantado);
         }
-        public interface IItem
-        {
-            public string ModificarStats();
-            public void Encantar();
-            public void Encantamietos();
-        }
+        
 }
 
 

@@ -10,7 +10,7 @@ public abstract class Item
     // Si MaxStack es mayor a 1 automáticamente sabemos que es stackeable
     public bool EsStackeable => MaxStack > 1;
 
-    protected Item(string nombre, int maxStack)
+    protected Item(int id, string nombre, int maxStack)
     {
         Nombre = nombre;
         MaxStack = maxStack;
