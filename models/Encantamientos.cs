@@ -11,19 +11,13 @@ namespace models
     public abstract class EncantamientoBase : IItemEncantable
     {
 
-        public abstract void Encantar(ItemEncantable item);
+        public abstract void Encantar();
 
-        public string ModificarStats()
-        {
-            throw new NotImplementedException();
-        }
+        public abstract string ModificarStats();
 
-        public abstract void StatAgregado(string Stat);
+        public abstract void StatAgregado();
 
-        public void VerEncantamientos()
-        {
-            throw new NotImplementedException();
-        }
+        public abstract void VerEncantamientos();
     }
 
     public class EncantarPrincipal : EncantamientoBase
@@ -35,7 +29,8 @@ namespace models
             item.Nombre = $"{item.Nombre} encantado";
         }
 
-        public override void Encantar(IItemEncantable item)
+
+        public override string ModificarStats(string stat)
         {
             throw new NotImplementedException();
         }
@@ -43,6 +38,11 @@ namespace models
         public override void StatAgregado(string Stat)
         {
             Console.WriteLine("Stat agregado: " + Stat);
+        }
+
+        public override void VerEncantamientos()
+        {
+            throw new NotImplementedException();
         }
     }
 
