@@ -4,12 +4,12 @@ namespace models;
 
 public abstract class EncantarDecorator : Item, IItem
 {
-    private readonly IItem _item;
+    private IItem _item;
 
-    protected abstract string NombreEncantamiento { get; }
-    protected abstract string StatAgregado { get; }
+    public abstract string NombreEncantamiento { get; }
+    public abstract string StatAgregado { get; }
 
-    protected EncantarDecorator(IItem item)
+    public EncantarDecorator(IItem item)
         : base(item.Id, item.Nombre, item.Tipo, item.MaxStackSize)
     {
         _item = item;
@@ -50,18 +50,18 @@ public abstract class EncantarDecorator : Item, IItem
             : $"{actual}, {nuevo}";
 }
 
-public sealed class IrrompibleIII : EncantarDecorator
+public class IrrompibleIII : EncantarDecorator
 {
     public IrrompibleIII(IItem item) : base(item) { }
 
-    protected override string NombreEncantamiento => "Irrompible III";
-    protected override string StatAgregado => "+100 de durabilidad";
+    public override string NombreEncantamiento => "Irrompible III";
+    public override string StatAgregado => "+100 de durabilidad";
 }
 
-public sealed class LuckyIII : EncantarDecorator
+public class LuckyIII : EncantarDecorator
 {
     public LuckyIII(IItem item) : base(item) { }
 
-    protected override string NombreEncantamiento => "Lucky III";
-    protected override string StatAgregado => "+3 de suerte";
+    public override string NombreEncantamiento => "Lucky III";
+    public override string StatAgregado => "+3 de suerte";
 }
