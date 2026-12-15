@@ -90,3 +90,7 @@ item = new Item();
 
 
 tener Encantar en los decorator eno en otro lado
+patron decorador
+
+cada decorator le va agregando cosas a decorator base que no sabe hacer nada
+poner en decoratorBase que sepa agregar algo a la lista de string Encantamientos y despues decorarlo 

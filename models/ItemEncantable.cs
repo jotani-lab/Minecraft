@@ -11,7 +11,7 @@ namespace Minecraft.models
     {
 
         public string Stats {get; set;} = "";
-        public List<string>? Encantamientos {get; set;}
+        public List<string>? Encantamientos {get; set;} = new List<string>();
 
         public ItemEncantable(string nombre, int maxStack) : base(nombre, maxStack)
         {
@@ -26,11 +26,11 @@ namespace Minecraft.models
 
         public void VerEncantamientos()
         {
-            if(.Count == 0)
+            if(Encantamientos?.Count == 0)
                 Console.WriteLine("Sin encantamientos");
             else
             {
-                foreach()
+                foreach(var encantamiento in Encantamientos)
                 {
                     Console.WriteLine();
                 }

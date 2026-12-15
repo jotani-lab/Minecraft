@@ -4,24 +4,40 @@ using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
 using Minecraft.Interfaz;
+using Minecraft.models;
 
 namespace models
 {
     public abstract class EncantamientoBase : IItemEncantable
     {
-        public abstract void Encantar(IItemEncantable item);
+
+        public abstract void Encantar(ItemEncantable item);
+
+        public string ModificarStats()
+        {
+            throw new NotImplementedException();
+        }
 
         public abstract void StatAgregado(string Stat);
 
+        public void VerEncantamientos()
+        {
+            throw new NotImplementedException();
+        }
     }
 
     public class EncantarPrincipal : EncantamientoBase
     {
         private string nombreEncantamiento = "Sin nombre";
-        public override void Encantar(Item item)
+        public override void Encantar(ItemEncantable item)
         {
             Console.WriteLine($"{item.Nombre} encantado con {nombreEncantamiento} exitosamente.");
             item.Nombre = $"{item.Nombre} encantado";
+        }
+
+        public override void Encantar(IItemEncantable item)
+        {
+            throw new NotImplementedException();
         }
 
         public override void StatAgregado(string Stat)
@@ -35,6 +51,7 @@ namespace models
         private EncantamientoBase _base;
         public EncantarDecorator(EncantamientoBase encantamientoBase)
         {
+            listaEncatamiento.agregar("encantarDecorator");
             _base = encantamientoBase;
         }
         protected abstract string nombreEncantamiento { get; }
@@ -50,12 +67,15 @@ namespace models
         }
     }
 
-    public class IrrompibleIII : EncantarDecorator, IItem
+    public class IrrompibleIII : EncantarDecorator, ItemEncantable
     {
-        protected override string nombreEncantamiento => "Irrompible III";     
-        protected override string stat => "+100 de durabilidad";        
-   
-        public IrrompibleIII(EncantamientoBase encantamiento) : base(encantamiento) {}
+        protected override string nombreEncantamiento => "Irrompible III";
+        protected override string stat => "+100 de durabilidad";
+
+        public IrrompibleIII(EncantamientoBase encantamiento) : base(encantamiento)
+        {
+            
+        }
         public override void Encantar(Item item)
         {
             base.Encantar(item);
@@ -64,10 +84,7 @@ namespace models
         {
             base.StatAgregado(Stat);
         }
-        item = new Item();
-        IItem itemEncatado = new IrrompibleIII(item);
-        IItem itemEncatado2 = new LuckyIII(itemEncantado);
-        }
+    }
 }
 
 
