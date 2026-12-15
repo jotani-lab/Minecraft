@@ -3,12 +3,13 @@ using System.Collections.Generic;
 using System.Data;
 using System.Linq;
 using System.Threading.Tasks;
+using Minecraft.Interfaz;
 
 namespace models
 {
-    public abstract class EncantamientoBase
+    public abstract class EncantamientoBase : IItemEncantable
     {
-        public abstract void Encantar(IItem item);
+        public abstract void Encantar(IItemEncantable item);
 
         public abstract void StatAgregado(string Stat);
 
@@ -66,12 +67,6 @@ namespace models
         item = new Item();
         IItem itemEncatado = new IrrompibleIII(item);
         IItem itemEncatado2 = new LuckyIII(itemEncantado);
-        }
-        public interface IItem
-        {
-            public string ModificarStats();
-            public void Encantar();
-            public void Encantamietos();
         }
 }
 

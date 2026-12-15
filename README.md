@@ -75,3 +75,18 @@ item = new Item();
         item = new Item();
         IItem itemEncatado = new IrrompibleIII(item);
         IItem itemEncatado2 = new LuckyIII(itemEncantado);
+
+
+        tener una clase para item encantables y otra para no encantables, a las clase ponerle los atributos o a los decorator eso verlo despues
+
+        public class Item1: IItemEncantable
+        {
+                
+        }
+        public class Item
+        {
+                
+        }
+
+
+tener Encantar en los decorator eno en otro lado

@@ -13,11 +13,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/home/et12alumno/Escritorio/p/Minecraft/Minecraft.csproj",
+      "projectUniqueName": "/home/et12alumno/Escritorio/Original/Minecraft/Minecraft.csproj",
       "projectName": "Minecraft",
-      "projectPath": "/home/et12alumno/Escritorio/p/Minecraft/Minecraft.csproj",
+      "projectPath": "/home/et12alumno/Escritorio/Original/Minecraft/Minecraft.csproj",
       "packagesPath": "/home/et12alumno/.nuget/packages/",
-      "outputPath": "/home/et12alumno/Escritorio/p/Minecraft/obj/",
+      "outputPath": "/home/et12alumno/Escritorio/Original/Minecraft/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/home/et12alumno/.nuget/NuGet/NuGet.Config"
