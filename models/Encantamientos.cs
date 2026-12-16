@@ -10,79 +10,101 @@ namespace models
 {
     public abstract class EncantamientoBase : IItemEncantable
     {
-
         public abstract void Encantar();
 
         public abstract string ModificarStats();
 
-        public abstract void StatAgregado();
-
-        public abstract void VerEncantamientos();
+        public abstract string VerEncantamientos();
     }
 
     public class EncantarPrincipal : EncantamientoBase
     {
-        private string nombreEncantamiento = "Sin nombre";
-        public override void Encantar(ItemEncantable item)
+        
+        protected string nombreEncantamiento = "Sin nombre";
+        protected string statAgregado = "+0 Daño";
+
+        protected IItemEncantable item;
+        public EncantarPrincipal(IItemEncantable item)
         {
-            Console.WriteLine($"{item.Nombre} encantado con {nombreEncantamiento} exitosamente.");
-            item.Nombre = $"{item.Nombre} encantado";
+            this.item = item;
+        
+        }
+        public override void Encantar()
+        {
+            Item newItem = (Item) item;
+            Console.WriteLine($"{newItem.Nombre} encantado con {nombreEncantamiento} exitosamente.");
+            newItem.Nombre = $"{newItem.Nombre} encantado";
+            
         }
 
 
-        public override string ModificarStats(string stat)
+        public override string ModificarStats()
         {
-            throw new NotImplementedException();
+            return item.ModificarStats() + $" | {statAgregado}";
         }
 
-        public override void StatAgregado(string Stat)
+        public override string VerEncantamientos()
         {
-            Console.WriteLine("Stat agregado: " + Stat);
-        }
-
-        public override void VerEncantamientos()
-        {
-            throw new NotImplementedException();
-        }
-    }
-
-    public abstract class EncantarDecorator : EncantamientoBase
-    {
-        private EncantamientoBase _base;
-        public EncantarDecorator(EncantamientoBase encantamientoBase)
-        {
-            listaEncatamiento.agregar("encantarDecorator");
-            _base = encantamientoBase;
-        }
-        protected abstract string nombreEncantamiento { get; }
-        protected abstract string stat {get; }
-        public override void Encantar(IItem item)
-        {
-            _base.Encantar(item);
-        }
-
-        public override void StatAgregado(string stat)
-        {
-            _base.StatAgregado(stat);
+            return item.VerEncantamientos() + $"{nombreEncantamiento}";
         }
     }
 
-    public class IrrompibleIII : EncantarDecorator, ItemEncantable
-    {
-        protected override string nombreEncantamiento => "Irrompible III";
-        protected override string stat => "+100 de durabilidad";
 
-        public IrrompibleIII(EncantamientoBase encantamiento) : base(encantamiento)
+    // TO DO
+
+    public class IrrompibleIII : EncantarPrincipal
+    {
+        protected string NombreEncantamiento => "Irrompible III";
+        protected string Stat => "+100 Durabilidad";
+
+        public IrrompibleIII(IItemEncantable item) : base(item)
         {
             
         }
-        public override void Encantar(Item item)
+
+        public override void Encantar()
         {
-            base.Encantar(item);
+            Item newItem = (Item) item;
+            Console.WriteLine($"{newItem.Nombre} encantado con {nombreEncantamiento} exitosamente.");
+            newItem.Nombre = $"{newItem.Nombre} encantado";
         }
-        public override void StatAgregado(string Stat)
+
+        public override string ModificarStats()
         {
-            base.StatAgregado(Stat);
+            return item.ModificarStats() + $" | {statAgregado}";
+        }
+
+        public override string VerEncantamientos()
+        {
+            return item.VerEncantamientos() + $"{nombreEncantamiento}";
+        }
+    }
+
+    public class AfiladoV : EncantarPrincipal
+    {
+        protected string NombreEncantamiento = "Afilado V";
+        protected string Stat = "+3 Daño";
+
+        public AfiladoV(IItemEncantable item) : base(item)
+        {
+            
+        }
+
+        public override void Encantar()
+        {
+            Item newItem = (Item) item;
+            Console.WriteLine($"{newItem.Nombre} encantado con {nombreEncantamiento} exitosamente.");
+            newItem.Nombre = $"{newItem.Nombre} encantado";
+        }
+
+        public override string ModificarStats()
+        {
+            return item.ModificarStats() + $" | {statAgregado}";
+        }
+
+        public override string VerEncantamientos()
+        {
+            return item.VerEncantamientos() + $"{nombreEncantamiento}";
         }
     }
 }

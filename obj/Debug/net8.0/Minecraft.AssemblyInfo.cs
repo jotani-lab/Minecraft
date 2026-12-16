@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Minecraft")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+56fe139310a896759573e677f65c7fb293ac27a3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+8b423cabc966b9d345f65bdd7edf359dc41cb977")]
 [assembly: System.Reflection.AssemblyProductAttribute("Minecraft")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Minecraft")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

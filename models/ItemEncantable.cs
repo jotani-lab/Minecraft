@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO.Compression;
 using System.Linq;
 using System.Threading.Tasks;
 using Minecraft.Interfaz;
@@ -10,8 +11,8 @@ namespace Minecraft.models
     public class ItemEncantable : Item, IItemEncantable
     {
 
-        public string Stats {get; set;} = "";
-        public List<string>? Encantamientos {get; set;} = new List<string>();
+        public string Stats {get; set;}
+        public string Encantamientos {get; set;} = "";
 
         public ItemEncantable(string nombre, int maxStack) : base(nombre, maxStack)
         {
@@ -19,22 +20,15 @@ namespace Minecraft.models
             MaxStack = maxStack;
         }
 
-        public string ModificarStats()
-        {
-            throw new NotImplementedException();
-        }
+        public string ModificarStats() => $"Stats: {Stats}";
 
-        public void VerEncantamientos()
+        public string VerEncantamientos()
         {
-            if(Encantamientos?.Count == 0)
-                Console.WriteLine("Sin encantamientos");
+            if(string.IsNullOrWhiteSpace(Encantamientos))
+                return "Sin Encantamientos";
             else
-            {
-                foreach(var encantamiento in Encantamientos)
-                {
-                    Console.WriteLine();
-                }
-            }
+                return "Item encantado con: ";
+
         }
     }
 }

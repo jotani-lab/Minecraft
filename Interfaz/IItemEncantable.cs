@@ -9,6 +9,6 @@ namespace Minecraft.Interfaz
     public interface IItemEncantable
     {
         public string ModificarStats();
-        public void VerEncantamientos();
+        public string VerEncantamientos();
     }
 }
