@@ -1,10 +1,4 @@
-using System;
-using System.Collections.Generic;
-using System.Data;
-using System.Linq;
-using System.Threading.Tasks;
 using Minecraft.Interfaz;
-using Minecraft.models;
 
 namespace models
 {
@@ -15,11 +9,12 @@ namespace models
         public abstract string ModificarStats();
 
         public abstract string VerEncantamientos();
+
+        public abstract void AgregarEncantamiento(string nombre, string stat);
     }
 
     public class EncantarPrincipal : EncantamientoBase
     {
-        
         protected string nombreEncantamiento = "Sin nombre";
         protected string statAgregado = "+0 Daño";
 
@@ -27,30 +22,20 @@ namespace models
         public EncantarPrincipal(IItemEncantable item)
         {
             this.item = item;
-        
         }
+
         public override void Encantar()
         {
-            Item newItem = (Item) item;
-            Console.WriteLine($"{newItem.Nombre} encantado con {nombreEncantamiento} exitosamente.");
-            newItem.Nombre = $"{newItem.Nombre} encantado";
-            
+            item.AgregarEncantamiento(nombreEncantamiento, statAgregado);
         }
 
+        public override string ModificarStats() => item.ModificarStats();
 
-        public override string ModificarStats()
-        {
-            return item.ModificarStats() + $" | {statAgregado}";
-        }
+        public override string VerEncantamientos() => item.VerEncantamientos();
 
-        public override string VerEncantamientos()
-        {
-            return item.VerEncantamientos() + $" {nombreEncantamiento}";
-        }
+        public override void AgregarEncantamiento(string nombre, string stat) =>
+            item.AgregarEncantamiento(nombre, stat);
     }
-
-
-    // TO DO
 
     public class IrrompibleIII : EncantarPrincipal
     {
@@ -60,23 +45,6 @@ namespace models
             statAgregado = "+100 Durabilidad";
         }
 
-        public override void Encantar()
-        {
-            
-            Item newItem = (Item) item;
-            Console.WriteLine($"{newItem.Nombre} encantado con {nombreEncantamiento} exitosamente.");
-            newItem.Nombre = $"{newItem.Nombre} encantado";
-        }
-
-        public override string ModificarStats()
-        {
-            return item.ModificarStats() + $" | {statAgregado}";
-        }
-
-        public override string VerEncantamientos()
-        {
-            return item.VerEncantamientos() + $" {nombreEncantamiento}";
-        }
     }
 
     public class AfiladoV : EncantarPrincipal
@@ -88,22 +56,6 @@ namespace models
             statAgregado = "+3 Daño";
         }
 
-        public override void Encantar()
-        {
-            Item newItem = (Item) item;
-            Console.WriteLine($"{newItem.Nombre} encantado con {nombreEncantamiento} exitosamente.");
-            newItem.Nombre = $"{newItem.Nombre} encantado";
-        }
-
-        public override string ModificarStats()
-        {
-            return item.ModificarStats() + $" | {statAgregado}";
-        }
-
-        public override string VerEncantamientos()
-        {
-            return item.VerEncantamientos() + $" {nombreEncantamiento}";
-        }
     }
 }
 

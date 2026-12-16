@@ -33,7 +33,7 @@ public class Program
             Console.WriteLine("1. Ver inventario");
             Console.WriteLine("2. Consultar catálogo de ítems");
             Console.WriteLine("3. Agregar un ítem al inventario");
-            Console.WriteLine("5. Ver objetos encantables");
+            Console.WriteLine("5. Encantar objeto");
             Console.WriteLine("4. Salir");
             Console.Write("Seleccione una opción: ");
 
@@ -51,7 +51,7 @@ public class Program
                 case "4":
                     return;
                 case "5":
-                    MostrarObjetosEncantables(inventario);
+                    EncantarObjeto(inventario);
                     break;
                 default:
                     Console.WriteLine("Opción no válida.");
@@ -88,38 +88,69 @@ public class Program
         }
     }
 
-    static void MostrarObjetosEncantables(List<RanuraInventario> inventario)
+    static void EncantarObjeto(List<RanuraInventario> inventario)
     {
-        Console.WriteLine("\n--- Objetos encantables en el inventario ---");
-
         var objetosEncantables = inventario
             .Where(ranura => ranura.Item.PuedeEncantarse)
             .ToList();
 
         if (objetosEncantables.Count == 0)
         {
+            Console.WriteLine("\n--- Encantar objeto ---");
             Console.WriteLine("No hay armas o herramientas encantables en el inventario.");
             return;
         }
 
+        Console.WriteLine("\n--- Seleccione el objeto que desea encantar ---");
         for (int i = 0; i < objetosEncantables.Count; i++)
         {
             var ranura = objetosEncantables[i];
             Console.WriteLine($"{i + 1}. {ranura.Item.Nombre} x{ranura.Cantidad} ({ranura.Item.Tipo})");
         }
+
+        Console.Write("Ingrese el número del objeto: ");
+        if (!int.TryParse(Console.ReadLine(), out int seleccionObjeto) ||
+            seleccionObjeto < 1 ||
+            seleccionObjeto > objetosEncantables.Count)
+        {
+            Console.WriteLine("Selección de objeto no válida.");
+            return;
+        }
+
+        var objetoSeleccionado = objetosEncantables[seleccionObjeto - 1].Item;
+        if (objetoSeleccionado is not IItemEncantable itemEncantable)
+        {
+            Console.WriteLine("El objeto seleccionado no admite encantamientos.");
+            return;
+        }
+
+        var opciones = new List<(string Nombre, Func<IItemEncantable, EncantamientoBase> Crear)>();
+        if (objetoSeleccionado.Tipo == TipoItem.Arma)
+            opciones.Add(("Afilado V", item => new AfiladoV(item)));
+
+        opciones.Add(("Irrompible III", item => new IrrompibleIII(item)));
+
+        Console.WriteLine("\n--- Seleccione el encantamiento ---");
+        for (int i = 0; i < opciones.Count; i++)
+            Console.WriteLine($"{i + 1}. {opciones[i].Nombre}");
+
+        Console.Write("Ingrese el número del encantamiento: ");
+        if (!int.TryParse(Console.ReadLine(), out int seleccionEncantamiento) ||
+            seleccionEncantamiento < 1 ||
+            seleccionEncantamiento > opciones.Count)
+        {
+            Console.WriteLine("Selección de encantamiento no válida.");
+            return;
+        }
+
+        var opcion = opciones[seleccionEncantamiento - 1];
+        var encantamiento = opcion.Crear(itemEncantable);
+        encantamiento.Encantar();
+
+        Console.WriteLine($"\nSe aplicó {opcion.Nombre} a {objetoSeleccionado.Nombre}.");
+        Console.WriteLine(itemEncantable.ModificarStats());
+        Console.WriteLine(itemEncantable.VerEncantamientos());
     }
-
-    // static void EncantarItem(List<RanuraInventario> inventario, List<ListaEncantamientos> encantamiento)
-    // {
-    //     MostrarInventario(inventario);
-    //     Console.WriteLine("Seleccione un arma o herramienta");
-
-    //     if (!int.TryParse(Console.ReadLine(), out int id))
-    //     {
-    //         Console.WriteLine("ID no válido.");
-    //         return;
-    //     }
-    // }
 
     static void AgregarItem(List<MinecraftItem> catalogo, List<RanuraInventario> inventario)
     {

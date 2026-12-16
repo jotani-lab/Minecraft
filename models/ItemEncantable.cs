@@ -23,12 +23,26 @@ namespace Minecraft.models
 
         public string ModificarStats() => $"Stats: {Stats}";
 
+        public void AgregarEncantamiento(string nombre, string stat)
+        {
+            if (string.IsNullOrWhiteSpace(nombre))
+                throw new ArgumentException("El nombre del encantamiento no puede estar vacío.", nameof(nombre));
+
+            if (string.IsNullOrWhiteSpace(stat))
+                throw new ArgumentException("El efecto del encantamiento no puede estar vacío.", nameof(stat));
+
+            Stats = $"{Stats} | {stat}";
+            Encantamientos = string.IsNullOrWhiteSpace(Encantamientos)
+                ? nombre
+                : $"{Encantamientos}, {nombre}";
+        }
+
         public string VerEncantamientos()
         {
             if (string.IsNullOrWhiteSpace(Encantamientos))
                 return "Sin Encantamientos";
 
-            return "Item encantado con:";
+            return $"Item encantado con: {Encantamientos}";
         }
     }
 }

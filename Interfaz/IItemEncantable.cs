@@ -10,5 +10,6 @@ namespace Minecraft.Interfaz
     {
         public string ModificarStats();
         public string VerEncantamientos();
+        public void AgregarEncantamiento(string nombre, string stat);
     }
 }
