@@ -23,6 +23,7 @@ public class Item
     public int MaxStackSize { get; }
 
     public bool EsStackeable => MaxStackSize > 1;
+    public virtual bool PuedeEncantarse => false;
 
     public Item(int id, string nombre, TipoItem tipo, int maxStackSize)
     {

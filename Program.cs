@@ -10,12 +10,12 @@ public class Program
     {
         var catalogo = new List<MinecraftItem>
         {
-            new(1, "Pico de diamante", TipoItem.Herramienta, 1),
-            new(2, "Espada de hierro", TipoItem.Arma, 1),
+            new ItemEncantable(1, "Pico de diamante", TipoItem.Herramienta, 1, "Velocidad de minado: 1.2"),
+            new ItemEncantable(2, "Espada de hierro", TipoItem.Arma, 1, "Daño: 6"),
             new(3, "Bloque de tierra", TipoItem.Bloque, 64),
             new(4, "Manzana", TipoItem.Consumible, 64),
             new(5, "Ender Pearl", TipoItem.Recurso, 16),
-            new(6, "Espada de oro", TipoItem.Arma, 1)
+            new ItemEncantable(6, "Espada de oro", TipoItem.Arma, 1, "Daño: 4")
         };
 
         var inventario = new List<RanuraInventario>
@@ -33,7 +33,7 @@ public class Program
             Console.WriteLine("1. Ver inventario");
             Console.WriteLine("2. Consultar catálogo de ítems");
             Console.WriteLine("3. Agregar un ítem al inventario");
-            Console.WriteLine("5. Encantar espada de oro del inventario");
+            Console.WriteLine("5. Ver objetos encantables");
             Console.WriteLine("4. Salir");
             Console.Write("Seleccione una opción: ");
 
@@ -50,8 +50,9 @@ public class Program
                     break;
                 case "4":
                     return;
-                case "5": 
-                    return;
+                case "5":
+                    MostrarObjetosEncantables(inventario);
+                    break;
                 default:
                     Console.WriteLine("Opción no válida.");
                     break;
@@ -84,6 +85,27 @@ public class Program
         {
             item.MostrarInformacion();
             Console.WriteLine();
+        }
+    }
+
+    static void MostrarObjetosEncantables(List<RanuraInventario> inventario)
+    {
+        Console.WriteLine("\n--- Objetos encantables en el inventario ---");
+
+        var objetosEncantables = inventario
+            .Where(ranura => ranura.Item.PuedeEncantarse)
+            .ToList();
+
+        if (objetosEncantables.Count == 0)
+        {
+            Console.WriteLine("No hay armas o herramientas encantables en el inventario.");
+            return;
+        }
+
+        for (int i = 0; i < objetosEncantables.Count; i++)
+        {
+            var ranura = objetosEncantables[i];
+            Console.WriteLine($"{i + 1}. {ranura.Item.Nombre} x{ranura.Cantidad} ({ranura.Item.Tipo})");
         }
     }
 

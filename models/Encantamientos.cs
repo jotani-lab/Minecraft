@@ -45,7 +45,7 @@ namespace models
 
         public override string VerEncantamientos()
         {
-            return item.VerEncantamientos() + $"{nombreEncantamiento}";
+            return item.VerEncantamientos() + $" {nombreEncantamiento}";
         }
     }
 
@@ -75,7 +75,7 @@ namespace models
 
         public override string VerEncantamientos()
         {
-            return item.VerEncantamientos() + $"{nombreEncantamiento}";
+            return item.VerEncantamientos() + $" {nombreEncantamiento}";
         }
     }
 
@@ -102,7 +102,7 @@ namespace models
 
         public override string VerEncantamientos()
         {
-            return item.VerEncantamientos() + $"{nombreEncantamiento}";
+            return item.VerEncantamientos() + $" {nombreEncantamiento}";
         }
     }
 }
