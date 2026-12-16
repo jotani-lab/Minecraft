@@ -30,6 +30,11 @@ namespace Minecraft.models
 
             if (string.IsNullOrWhiteSpace(stat))
                 throw new ArgumentException("El efecto del encantamiento no puede estar vacío.", nameof(stat));
+            
+            if (string.IsNullOrWhiteSpace(Encantamientos))
+            {
+                Nombre = $"{Nombre} encantado";
+            }
 
             Stats = $"{Stats} | {stat}";
             Encantamientos = string.IsNullOrWhiteSpace(Encantamientos)
