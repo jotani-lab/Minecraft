@@ -1,7 +1,8 @@
 using System;
+using Minecraft.Interfaz;
+using Minecraft.models;
 using models;
 using MinecraftItem = models.Item;
-
 public abstract class Item
 {
     public string Nombre { get; set; }
@@ -33,7 +34,8 @@ public class Program
             new(2, "Espada de hierro", TipoItem.Arma, 1),
             new(3, "Bloque de tierra", TipoItem.Bloque, 64),
             new(4, "Manzana", TipoItem.Consumible, 64),
-            new(5, "Ender Pearl", TipoItem.Recurso, 16)
+            new(5, "Ender Pearl", TipoItem.Recurso, 16),
+            new(6, "Espada de oro", TipoItem.Arma, 1)
         };
 
         var inventario = new List<RanuraInventario>
@@ -43,6 +45,7 @@ public class Program
             new(catalogo[0], 1)
         };
 
+
         while (true)
         {
             Console.Clear();
@@ -50,6 +53,7 @@ public class Program
             Console.WriteLine("1. Ver inventario");
             Console.WriteLine("2. Consultar catálogo de ítems");
             Console.WriteLine("3. Agregar un ítem al inventario");
+            Console.WriteLine("5. Encantar espada de oro del inventario");
             Console.WriteLine("4. Salir");
             Console.Write("Seleccione una opción: ");
 
@@ -65,6 +69,11 @@ public class Program
                     AgregarItem(catalogo, inventario);
                     break;
                 case "4":
+                    return;
+                case "5": 
+                    IItemEncantable espadaOro = new ItemEncantable("Espada de Oro", 1);
+                    espadaOro = new AfiladoV(espadaOro);
+                    Console.WriteLine(espadaOro);
                     return;
                 default:
                     Console.WriteLine("Opción no válida.");
@@ -100,6 +109,18 @@ public class Program
             Console.WriteLine();
         }
     }
+
+    // static void EncantarItem(List<RanuraInventario> inventario, List<ListaEncantamientos> encantamiento)
+    // {
+    //     MostrarInventario(inventario);
+    //     Console.WriteLine("Seleccione un arma o herramienta");
+
+    //     if (!int.TryParse(Console.ReadLine(), out int id))
+    //     {
+    //         Console.WriteLine("ID no válido.");
+    //         return;
+    //     }
+    // }
 
     static void AgregarItem(List<MinecraftItem> catalogo, List<RanuraInventario> inventario)
     {
