@@ -14,10 +14,8 @@ namespace Minecraft.models
         public string Stats {get; set;}
         public string Encantamientos {get; set;} = "";
 
-        public ItemEncantable(string nombre, int maxStack) : base(nombre, maxStack)
+        public ItemEncantable(int id, string nombre, TipoItem tipo, int maxStack) : base(id, nombre, tipo, maxStack)
         {
-            Nombre = nombre;
-            MaxStack = maxStack;
         }
 
         public string ModificarStats() => $"Stats: {Stats}";

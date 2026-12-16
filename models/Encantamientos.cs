@@ -54,16 +54,15 @@ namespace models
 
     public class IrrompibleIII : EncantarPrincipal
     {
-        protected string NombreEncantamiento => "Irrompible III";
-        protected string Stat => "+100 Durabilidad";
-
         public IrrompibleIII(IItemEncantable item) : base(item)
         {
-            
+            nombreEncantamiento = "Irrompible III";
+            statAgregado = "+100 Durabilidad";
         }
 
         public override void Encantar()
         {
+            
             Item newItem = (Item) item;
             Console.WriteLine($"{newItem.Nombre} encantado con {nombreEncantamiento} exitosamente.");
             newItem.Nombre = $"{newItem.Nombre} encantado";
@@ -82,12 +81,11 @@ namespace models
 
     public class AfiladoV : EncantarPrincipal
     {
-        protected string NombreEncantamiento = "Afilado V";
-        protected string Stat = "+3 Daño";
 
         public AfiladoV(IItemEncantable item) : base(item)
         {
-            
+            nombreEncantamiento = "Afilado V";
+            statAgregado = "+3 Daño";
         }
 
         public override void Encantar()

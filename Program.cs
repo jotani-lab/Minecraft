@@ -3,26 +3,6 @@ using Minecraft.Interfaz;
 using Minecraft.models;
 using models;
 using MinecraftItem = models.Item;
-public abstract class Item
-{
-    public string Nombre { get; set; }
-    public int MaxStack { get; set; }
-    
-    // Si MaxStack es mayor a 1 automáticamente sabemos que es stackeable
-    public bool EsStackeable => MaxStack > 1;
-
-    protected Item(string nombre, int maxStack)
-    {
-        Nombre = nombre;
-        MaxStack = maxStack;
-    }
-
-    // Método base que cada tipo de ítem puede personalizar al usarse
-    public virtual void Usar()
-    {
-        Console.WriteLine($"Usando {Nombre}.");
-    }
-}
 
 public class Program
 {
@@ -71,9 +51,6 @@ public class Program
                 case "4":
                     return;
                 case "5": 
-                    IItemEncantable espadaOro = new ItemEncantable("Espada de Oro", 1);
-                    espadaOro = new AfiladoV(espadaOro);
-                    Console.WriteLine(espadaOro);
                     return;
                 default:
                     Console.WriteLine("Opción no válida.");
